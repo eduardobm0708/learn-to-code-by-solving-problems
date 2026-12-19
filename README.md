@@ -1,6 +1,8 @@
 # Learn to Code by Solving Problems
 
-Este repositório reúne minhas soluções em Python para os desafios propostos no livro [*Learn to Code by Solving Problems*](https://nostarch.com/learn-code-solving-problems), de Daniel Zingaro, professor de Ciência da Computação da Universidade de Toronto.
+Este repositório reúne minhas soluções para os desafios propostos no livro [*Learn to Code by Solving Problems*](https://nostarch.com/learn-code-solving-problems), de Daniel Zingaro, professor de Ciência da Computação da Universidade de Toronto.
+
+Cada problema é resolvido duas vezes: primeiro em **Python**, linguagem adotada pela obra, e depois reimplementado em **C**, a partir do mesmo enunciado e das mesmas restrições. O objetivo é estudar as duas linguagens simultaneamente, comparando o que cada uma abstrai e o que cada uma exige que eu resolva manualmente.
 
 Estou lendo a obra integralmente em inglês, com o objetivo de fortalecer meus fundamentos em programação, desenvolver meu raciocínio algorítmico, aprimorar meu inglês técnico e adquirir autonomia na resolução de problemas computacionais.
 
@@ -40,9 +42,33 @@ O livro utiliza desafios de competições de programação como ferramenta de ap
 - [ ] **10 · Big O and Efficiency**  
   Análise de complexidade computacional utilizando a notação Big O, comparação de estratégias algorítmicas e otimização de soluções para diferentes volumes de dados.
 
-## Linguagem
+## Linguagens
 
-**Python 3**
+**Python 3** — linguagem do livro, usada para aprender os fundamentos, os algoritmos e as estruturas de dados sem o atrito da gestão manual de memória.
+
+**C (C11)** — usada para reimplementar cada solução, entendendo o que acontece por baixo da abstração: tipos, arrays de tamanho fixo, strings terminadas em `\0`, entrada e saída via `stdio` e compilação explícita.
+
+## Dupla implementação: Python e C
+
+A escolha de resolver cada problema nas duas linguagens não é redundância, é contraste deliberado. Python permite concentrar o esforço no raciocínio algorítmico; C obriga a explicitar decisões que Python esconde. Ao reimplementar a mesma solução, os conceitos do livro deixam de ser sintaxe e passam a ser mecanismos.
+
+| Aspecto | Python | C |
+| --- | --- | --- |
+| Leitura de entrada | `input()` devolve uma linha pronta | `fgets` sobre um buffer de tamanho fixo |
+| Texto | `str` imutável, tamanho dinâmico | `char[]` terminado em `\0`, tamanho definido por mim |
+| Contagem de ocorrências | `line.count(' ')` | laço explícito percorrendo o array até o terminador |
+| Execução | interpretador | compilação prévia com `gcc` |
+
+O padrão de organização é o mesmo em todos os capítulos: cada problema tem sua própria pasta, contendo a solução em Python e a solução em C com o mesmo nome de base.
+
+```text
+chapter-01-getting-started/
+└── Problem #1 - Word Count/
+    ├── ex01_word_count.py
+    └── ex01_word_count.c
+```
+
+**Estado atual:** 1 problema resolvido nas duas linguagens (Word Count, capítulo 01).
 
 ## Do enunciado à solução
 
